@@ -1,0 +1,328 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hey Brother! 💙</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #020b1b;
+    color: white;
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* White shiny sparkles */
+
+.star {
+    position: fixed;
+    color: #ffffff;
+    text-shadow: 0 0 5px #fff, 0 0 12px #ffffff, 0 0 20px #8bcaff;
+    animation: sparkle 1.5s infinite alternate;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes sparkle {
+    from {
+        opacity: 0.1;
+        transform: scale(0.5);
+        filter: brightness(1);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+        filter: brightness(2);
+    }
+}
+
+/* Main card */
+
+.container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 430px;
+    padding: 35px 22px;
+    background: rgba(8, 27, 54, 0.95);
+    border: 1px solid #28649b;
+    border-radius: 25px;
+    box-shadow: 0 0 35px rgba(48, 137, 220, 0.2);
+}
+
+.anime {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    color: #8bcaff;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    color: #c5ddf5;
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+/* Buttons */
+
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 25px;
+    transition: 0.3s;
+}
+
+.start {
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #2466a5, #459ce0);
+    color: white;
+    font-weight: bold;
+}
+
+.start:hover {
+    transform: scale(1.07);
+    box-shadow: 0 0 18px #459ce0;
+}
+
+/* Surprise menu */
+
+#surprises {
+    display: none;
+    margin-top: 25px;
+}
+
+.options {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.option {
+    padding: 14px;
+    background: #102f52;
+    border: 1px solid #3979ad;
+    color: #e1f0ff;
+    font-size: 14px;
+}
+
+.option:hover {
+    background: #205487;
+    transform: translateY(-3px);
+}
+
+/* Message box */
+
+#messageBox {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    background: #06172d;
+    border: 1px solid #3979ad;
+    border-radius: 18px;
+    animation: appear 0.5s ease;
+}
+
+#messageTitle {
+    color: #8bcaff;
+    margin-bottom: 12px;
+}
+
+#messageText {
+    color: #d5eaff;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.close {
+    margin-top: 17px;
+    padding: 10px 20px;
+    background: #28649b;
+    color: white;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #80a9cf;
+    font-size: 12px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Mobile */
+
+@media(max-width: 500px) {
+    .container {
+        padding: 28px 17px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<div class="container">
+
+    <div class="anime">🍥 ⚔️</div>
+
+    <h1>Heyyy, Brother!</h1>
+
+    <p class="subtitle">
+        A little surprise for you! 💙
+        <br>
+        From your favourite little sister.
+    </p>
+
+    <button class="start" onclick="openSurprises()">
+        Open your surprise ✨
+    </button>
+
+    <div id="surprises">
+
+        <h3 style="color:#91cfff;">Choose one! 🎁</h3>
+
+        <div class="options">
+
+            <button class="option" onclick="showMessage(0)">
+                🫂 A Little Love
+            </button>
+
+            <button class="option" onclick="showMessage(1)">
+                😂 Anime Time
+            </button>
+
+            <button class="option" onclick="showMessage(2)">
+                💙 One Last Thing
+            </button>
+
+        </div>
+
+        <div id="messageBox">
+
+            <h3 id="messageTitle"></h3>
+
+            <p id="messageText"></p>
+
+            <button class="close" onclick="closeMessage()">
+                Back ✨
+            </button>
+
+        </div>
+
+    </div>
+
+    <div class="footer">
+        Made with love by your little sister 💙
+    </div>
+
+</div>
+
+<script>
+
+/* Open surprises */
+
+function openSurprises() {
+    document.getElementById("surprises").style.display = "block";
+    document.querySelector(".start").style.display = "none";
+}
+
+/* Messages */
+
+const messages = [
+
+    {
+        title: "A LITTLE HUG 🫂",
+        text: "Keep smiling, take care of yourself and don't forget to enjoy the little things. 🤍"
+
+    },
+
+    {
+        title: "ANIME ADDICT ALERT 😂",
+        text: "If watching anime was a job, you'd be the CEO by now. 😭🍥"
+    },
+
+    {
+        title: "ALWAYS YOUR SISTER 💙",
+        text: "No matter what happens, I'll always be cheering for you. Stay happy, stay strong and keep being YOU. Love you! 🤍"
+    }
+
+];
+
+/* Display message */
+
+function showMessage(index) {
+
+    document.getElementById("messageTitle").innerText =
+        messages[index].title;
+
+    document.getElementById("messageText").innerText =
+        messages[index].text;
+
+    document.getElementById("messageBox").style.display = "block";
+
+    document.getElementById("messageBox").scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+}
+
+/* Close message */
+
+function closeMessage() {
+    document.getElementById("messageBox").style.display = "none";
+}
+
+/* White sparkling stars */
+
+for (let i = 0; i < 75; i++) {
+
+    let star = document.createElement("span");
+
+    star.className = "star";
+    star.innerHTML = "✧";
+
+    star.style.left = Math.random() * 100 + "vw";
+    star.style.top = Math.random() * 100 + "vh";
+    star.style.fontSize = (Math.random() * 15 + 6) + "px";
+    star.style.animationDelay = Math.random() * 2 + "s";
+
+    document.getElementById("stars").appendChild(star);
+}
+
+</script>
+
+</body>
+</html>
+```
